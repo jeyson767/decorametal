@@ -2,9 +2,10 @@
 
 import { useLanguage } from '../context/LanguageContext';
 import { useState } from 'react';
+import { WHATSAPP_NUMBERS } from '@/app/context/LanguageContext'; // Asegúrate de que la ruta a tus números sea la correcta
 
 export default function Contacto() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [activeCountry, setActiveCountry] = useState<'brasil' | 'peru'>('brasil');
   const [formState, setFormState] = useState({
     nombre: '',
@@ -34,8 +35,36 @@ export default function Contacto() {
     setFormState((prev) => ({ ...prev, [name]: value }));
   };
 
+  // NUEVA LÓGICA DE ENVÍO A WHATSAPP
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // 1. Obtener el número telefónico asignado al país activo
+    const targetPhoneNumber = WHATSAPP_NUMBERS[activeCountry];
+
+    // 2. Construir la plantilla del mensaje de manera estructurada según el idioma actual
+    const introText = language === 'pt' 
+      ? 'Olá DecoraMetal! Novo formulário de contato recebido:' 
+      : '¡Hola DecoraMetal! Nuevo formulario de contacto recibido:';
+
+    const labelNombre = language === 'pt' ? 'Nome' : 'Nombre';
+    const labelTelefono = language === 'pt' ? 'Telefone' : 'Teléfono';
+
+    const whatsappMessage = `${introText}
+    
+👤 *${labelNombre}:* ${formState.nombre}
+✉️ *Email:* ${formState.email}
+📞 *${labelTelefono}:* ${formState.telefono || 'No especificado'}
+💬 *${t('contacto.mensaje')}:* ${formState.mensaje}`;
+
+    // 3. Codificar el texto para la URL de la API de WhatsApp
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    const whatsappUrl = `https://wa.me/${954995089}?text=${encodedMessage}`;
+
+    // 4. Abrir el chat en una pestaña nueva de manera segura
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    // 5. Flujo de éxito visual en la interfaz del formulario
     setSubmitMessage(t('contacto.gracias'));
     setFormState({ nombre: '', email: '', telefono: '', mensaje: '' });
     setTimeout(() => setSubmitMessage(''), 4000);
@@ -44,7 +73,6 @@ export default function Contacto() {
   const current = activeCountry === 'brasil' ? contactoInfo.brasil : contactoInfo.peru;
 
   return (
-    // Compensación de altura pt-40 unificada para evitar choques con la barra esmerilada fixed
     <div className="w-full bg-gradient-to-b from-neutral-50 to-neutral-100 dark:from-slate-950 dark:to-slate-900 transition-colors duration-500 pt-40 pb-24 min-h-screen">
       
       {/* SECCIÓN DE TÍTULO GIGANTE Y LIMPIO */}
@@ -61,6 +89,7 @@ export default function Contacto() {
         {/* CONTROL DE PESTAÑAS ANCHO Y CÓMODO PARA EL CLICK */}
         <div className="flex bg-neutral-200/60 dark:bg-white/[0.04] p-1.5 rounded-2xl border-2 border-neutral-300/40 dark:border-white/[0.03] max-w-md mx-auto mb-14 shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-md">
           <button
+            type="button"
             onClick={() => setActiveCountry('brasil')}
             className={`flex-1 flex items-center justify-center gap-3 py-3.5 rounded-xl text-base font-black tracking-wider uppercase transition-all duration-300 active:scale-95 ${
               activeCountry === 'brasil'
@@ -72,6 +101,7 @@ export default function Contacto() {
             <span className="text-xl">🇧🇷</span> {t('contacto.brasil')}
           </button>
           <button
+            type="button"
             onClick={() => setActiveCountry('peru')}
             className={`flex-1 flex items-center justify-center gap-3 py-3.5 rounded-xl text-base font-black tracking-wider uppercase transition-all duration-300 active:scale-95 ${
               activeCountry === 'peru'

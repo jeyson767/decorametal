@@ -25,6 +25,11 @@ const translations: Record<Language, Translations> = {
     },
     // Inicio
     inicio: {
+      sliderTitulo: "Diseño Exclusivo y Paneles Decorativos",
+      sliderTituloLine1: "Diseño Exclusivo", // 👈 AGREGADO PARA EL HERO
+      sliderTituloLine2: "y Paneles Decorativos", // 👈 AGREGADO PARA EL HERO
+      sliderDescripcion: "Especialistas en estructuras metálicas y acabados industriales premium con estándar internacional.",
+      sliderBoton: "Explorar Catálogo",
       quienesSomos: 'Quiénes Somos',
       quienesTemaTitulo: 'DecoraMetal - Excelencia en Decoración Metálica',
       quienesDescripcion:
@@ -73,9 +78,9 @@ const translations: Record<Language, Translations> = {
       brasiltlf: '+55 (11) 3000-0000',
       brasilmail: 'contato@decorametal.com.br',
       brasildir: 'São Paulo, Brasil',
-      perutlf: '+51 (1) 2000-0000',
-      perumail: 'contacto@decorametal.pe',
-      perudir: 'Lima, Perú',
+      perutlf: '+51 954 995 089', // 👈 NÚMERO DE PERÚ FORMATEADO
+      perumail: 'contacto@decorametal.shop', // 👈 CAMBIADO A TU DOMINIO REAL
+      perudir: 'Ate, Lima, Perú', // 👈 UBICACIÓN CORPORATIVA REAL EN LIMA
     },
     // Footer
     footer: {
@@ -103,6 +108,7 @@ const translations: Record<Language, Translations> = {
       structures: 'Estructuras Metálicas',
     },
   },
+
   pt: {
     // Navbar
     nav: {
@@ -113,6 +119,11 @@ const translations: Record<Language, Translations> = {
     },
     // Início
     inicio: {
+      sliderTitulo: "Design Exclusivo e Painéis Decorativos",
+      sliderTituloLine1: "Design Exclusivo", // 👈 AGREGADO PARA EL HERO
+      sliderTituloLine2: "e Painéis Decorativos", // 👈 AGREGADO PARA EL HERO
+      sliderDescripcion: "Especialistas em estruturas metálicas e acabamentos industriais premium com padrão internacional.",
+      sliderBoton: "Explorar Catálogo",
       quienesSomos: 'Quem Somos',
       quienesTemaTitulo: 'DecoraMetal - Excelência em Decoração Metálica',
       quienesDescripcion:
@@ -161,9 +172,9 @@ const translations: Record<Language, Translations> = {
       brasiltlf: '+55 (11) 3000-0000',
       brasilmail: 'contato@decorametal.com.br',
       brasildir: 'São Paulo, Brasil',
-      perutlf: '+51 (1) 2000-0000',
-      perumail: 'contacto@decorametal.pe',
-      perudir: 'Lima, Peru',
+      perutlf: '+51 954 995 089', // 👈 CORREGIDO PARA PORTUGUÉS
+      perumail: 'contacto@decorametal.shop', // 👈 CORREGIDO PARA PORTUGUÉS
+      perudir: 'Ate, Lima, Peru', // 👈 CORREGIDO PARA PORTUGUÉS
     },
     // Footer
     footer: {
@@ -202,7 +213,7 @@ const translations: Record<Language, Translations> = {
 // WhatsApp numbers
 export const WHATSAPP_NUMBERS = {
   brasil: '5511987654321', // +55 (11) 98765-4321
-  peru: '5112000000', // +51 (1) 200-0000
+  peru: '51954995089', // Sincronizado correctamente con tu número de contacto real
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
