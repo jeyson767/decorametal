@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/app/context/LanguageContext';
 
 export const Footer: React.FC = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const currentYear = 2026;
 
   return (
@@ -18,16 +18,13 @@ export const Footer: React.FC = () => {
         {/* CONTENIDO PRINCIPAL EN ARQUITECTURA SEMÁNTICA */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 md:gap-12 mb-12">
           
-          {/* SECCIÓN DE MARCA: LOGO ULTRA-MAXIMIZADO CON ILUMINACIÓN RADIAL */}
-          {/* Eliminamos los textos repetidos observados en image_69f074.png para un minimalismo absoluto */}
+          {/* SECCIÓN DE MARCA */}
           <div className="md:col-span-4 space-y-6 overflow-visible flex flex-col items-center sm:items-start">
             <Link 
               href="/" 
               className="flex items-center justify-center min-w-[140px] min-h-[140px] md:min-w-[180px] md:min-h-[180px] group transition-transform duration-300 active:scale-95 z-30 overflow-visible relative"
               title="DecoraMetal - Inicio"
             >
-              {/* REFLECTOR RADIAL LÍQUIDO: Crea un halo de luz blanca suave de fondo */}
-              {/* Esto hace que las partes oscuras del logotipo no se pierdan con el azul intenso de la web */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-white/[0.08] blur-3xl rounded-full pointer-events-none mix-blend-screen" />
               
               <Image 
@@ -40,34 +37,43 @@ export const Footer: React.FC = () => {
               />
             </Link>
             
-            {/* Descripción comercial con tipografía grande y legible para adultos mayores */}
             <p className="text-base text-slate-300 leading-relaxed font-bold max-w-sm text-center sm:text-left pt-2">
               {t('footer.description')}
             </p>
           </div>
 
-          {/* PRODUCTOS */}
+          {/* CATÁLOGO Y FAMILIAS DE DISEÑO */}
           <div className="md:col-span-2 pt-4 sm:pt-0">
             <h4 className="text-xs font-bold tracking-widest uppercase text-neutral-400 mb-4">{t('footer.products')}</h4>
             <ul className="space-y-2.5">
               <li>
                 <Link href="/productos" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
-                  {t('nav.productos')}
+                  {t('catalog.allCategories')}
                 </Link>
               </li>
               <li>
-                <Link href="/productos#paneles" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
-                  {t('products.panels')}
+                <Link href="/productos?categoria=geometricos" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
+                  {t('catalog.geometricos')}
                 </Link>
               </li>
               <li>
-                <Link href="/productos#cuadros" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
-                  {t('products.frames')}
+                <Link href="/productos?categoria=modernos" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
+                  {t('catalog.modernos')}
                 </Link>
               </li>
               <li>
-                <Link href="/productos#interiores" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
-                  {t('products.interiorExterior')}
+                <Link href="/productos?categoria=organicos" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
+                  {t('catalog.organicos')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/productos?categoria=abstractos" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
+                  {t('catalog.abstractos')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/productos?categoria=cuadros" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
+                  {t('catalog.cuadros')}
                 </Link>
               </li>
             </ul>
@@ -78,23 +84,18 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-bold tracking-widest uppercase text-neutral-400 mb-4">{t('footer.services')}</h4>
             <ul className="space-y-2.5">
               <li>
-                <Link href="/servicios" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
-                  {t('nav.servicios')}
-                </Link>
-              </li>
-              <li>
                 <Link href="/servicios#planos" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
-                  {t('services.plans')}
+                  {t('servicios.planos')}
                 </Link>
               </li>
               <li>
                 <Link href="/servicios#laser" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
-                  {t('services.laserCut')}
+                  {t('servicios.cortesLaser')}
                 </Link>
               </li>
               <li>
                 <Link href="/servicios#estructuras" className="text-sm font-medium text-slate-300 hover:text-white transition-colors duration-200">
-                  {t('services.structures')}
+                  {t('servicios.estructuras')}
                 </Link>
               </li>
             </ul>
@@ -133,7 +134,6 @@ export const Footer: React.FC = () => {
 
         {/* SECCIÓN INFERIOR COMPACTA */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-          
           {/* COPYRIGHT */}
           <div className="text-xs md:text-sm font-medium text-neutral-500 text-center md:text-left">
             <p>&copy; {currentYear} DecoraMetal. {t('footer.allRights')}</p>
@@ -147,10 +147,12 @@ export const Footer: React.FC = () => {
               <span>🇵🇪 Perú</span>
             </p>
           </div>
+
           {/* DESARROLLADO POR */}
           <div className="text-xs md:text-sm font-medium text-neutral-500 text-center md:text-right">
             <p>
-              {t('Hecho por:')} <a href="https://www.linkedin.com/in/jeyson-coronado-alcantara-b821b227b" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white transition-colors duration-200">
+              {language === 'pt' ? 'Desenvolvido por:' : 'Desarrollado por:'}{' '}
+              <a href="https://www.linkedin.com/in/jeyson-coronado-alcantara-b821b227b" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white transition-colors duration-200 font-bold">
                 Jeyson Coronado
               </a>
             </p>

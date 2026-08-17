@@ -6,6 +6,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { PdfFloatingButton } from '@/components/PdfFloatingButton'
 import './globals.css'
 
 // Configuración de fuentes estilo tipografía nativa de Apple
@@ -86,7 +87,7 @@ export default function RootLayout({
 }>) {
   return (
     // 'scroll-smooth' e inyección de variables de tipografía fluida
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
+    <html lang="es" className={`dark ${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
       <head>
         {/* CORRECCIÓN DE SEO: Estructura Schema.org apuntando al dominio correcto (.shop) */}
         <script
@@ -141,6 +142,7 @@ export default function RootLayout({
             
             <Footer />
             <WhatsAppButton />
+            <PdfFloatingButton />
           </LanguageProvider>
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}

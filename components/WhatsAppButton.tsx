@@ -11,20 +11,18 @@ export const WhatsAppButton: React.FC = () => {
   const handleWhatsApp = (country: 'brasil' | 'peru') => {
     const phoneNumber = WHATSAPP_NUMBERS[country];
     const message = language === 'pt' 
-      ? 'Olá! Gostaria de mais informações sobre os produtos e servicios da DecoraMetal.'
-      : '¡Hola! Me gustaría más información sobre los productos y servicios de DecoraMetal.';
+      ? 'Olá DecoraMetal! Gostaria de mais informações sobre os produtos e catálogos de corte a laser.'
+      : '¡Hola DecoraMetal! Quisiera más información sobre los productos y catálogos de corte láser.';
     
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${954995089}?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setIsOpen(false);
   };
 
   return (
-    // CAMBIO CLAVE: Estructura vertical (flex-col) centrada para que todo se alinee hacia abajo
-    <div className="fixed bottom-6 right-6 z-40 select-none flex flex-col items-center gap-2">
-      
-      {/* MENÚ DE SELECCIÓN - SE DESPLIEGA HACIA ARRIBA PERFECTAMENTE */}
+    <div className="fixed bottom-4 sm:bottom-6 right-3 sm:right-6 z-40 select-none flex flex-col items-center gap-1.5 sm:gap-2">
+      {/* Country Selection Menu */}
       {isOpen && (
         <div 
           className="absolute bottom-24 right-0 bg-white dark:bg-slate-900 rounded-2xl border-2 border-emerald-500/30 p-3 w-60 shadow-[0_16px_48px_rgba(0,0,0,0.2)] transition-all duration-300 animate-in fade-in slide-in-from-bottom-4"
@@ -36,7 +34,7 @@ export const WhatsAppButton: React.FC = () => {
           </p>
 
           <div className="flex flex-col gap-1">
-            {/* Botón Brasil */}
+            {/* Brasil */}
             <button
               onClick={() => handleWhatsApp('brasil')}
               className="w-full flex items-center justify-between px-3.5 py-3.5 text-left bg-neutral-50 dark:bg-white/5 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 rounded-xl transition-all duration-200 active:scale-95 group border border-transparent hover:border-emerald-500/20"
@@ -53,7 +51,7 @@ export const WhatsAppButton: React.FC = () => {
               </svg>
             </button>
 
-            {/* Botón Perú */}
+            {/* Perú */}
             <button
               onClick={() => handleWhatsApp('peru')}
               className="w-full flex items-center justify-between px-3.5 py-3.5 text-left bg-neutral-50 dark:bg-white/5 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 rounded-xl transition-all duration-200 active:scale-95 group border border-transparent hover:border-emerald-500/20"
@@ -73,7 +71,7 @@ export const WhatsAppButton: React.FC = () => {
         </div>
       )}
 
-      {/* CÁPSULA DEL BOTÓN PRINCIPAL VERDE */}
+      {/* Main Trigger Button */}
       <div className="relative w-14 h-14 md:w-16 md:h-16 order-1">
         <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-75 animate-ping pointer-events-none" />
         
@@ -101,17 +99,14 @@ export const WhatsAppButton: React.FC = () => {
         </button>
       </div>
 
-      {/* CORREGIDO: Ahora el letrero se renderiza ABAJO (order-2) de forma totalmente centrada */}
-      {/* Su ancho es perfecto, simétrico y jamás volverá a tapar tu nombre a la izquierda */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`order-2 bg-emerald-500 text-white font-black text-[12px] tracking-widest px-3 py-1.5 rounded-full shadow-md transition-all duration-300 hover:bg-emerald-600 active:scale-95 border border-white/20 uppercase text-center ${
           isOpen ? 'opacity-0 scale-90 pointer-events-none' : 'opacity-100 scale-100'
         }`}
       >
-        {language === 'pt' ? 'Dúvidas?' : '¿Ayuda?'}
+        {language === 'pt' ? 'Dúvidas?' : '¿Cotizar?'}
       </button>
-
     </div>
   );
 };
