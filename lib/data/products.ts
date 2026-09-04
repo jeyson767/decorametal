@@ -40,8 +40,8 @@ export const ALL_PRODUCTS: ProductDesign[] = [
   {
     code: 'DM-01',
     name: {
-      es: 'Panel Corten para Terrazas y Exteriores',
-      pt: 'Painel Corten para Varandas e Exteriores',
+      es: 'Panel aço Cortein para Terrazas y Exteriores', // correccion
+      pt: 'Painel aço Cortein para Varandas e Exteriores', // correccion
     },
     category: 'organicos',
     type: 'panel',
